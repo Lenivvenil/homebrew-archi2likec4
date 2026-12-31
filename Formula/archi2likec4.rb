@@ -3,8 +3,8 @@ class Archi2likec4 < Formula
 
   desc "Convert coArchi XML (ArchiMate) to LikeC4 .c4 files"
   homepage "https://github.com/Lenivvenil/archi2likec4"
-  url "https://files.pythonhosted.org/packages/source/a/archi2likec4/archi2likec4-1.3.0.tar.gz"
-  sha256 "e6bab7924f9d5270a13cab6137f3d57a0e7be8515df47f834ec4d13c531ea992"
+  url "https://github.com/Lenivvenil/archi2likec4/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "436a81cf2399142ac4eaccd8a313e1cc8b8e82891327dbc6462883f4e50dec22"
   license "MIT"
 
   depends_on "python@3.12"

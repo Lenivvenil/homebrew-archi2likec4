@@ -14,12 +14,12 @@ jobs:
 
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@master
+        uses: Homebrew/actions/setup-homebrew@main
 
       - name: Audit Formula (strict)
-        run: brew audit --strict Formula/archi2likec4.rb
+        run: brew audit --strict lenivvenil/archi2likec4/archi2likec4
 
       - name: Test Formula
         run: |
-          brew install --build-from-source Formula/archi2likec4.rb
-          brew test archi2likec4
+          brew install --build-from-source lenivvenil/archi2likec4/archi2likec4
+          brew test lenivvenil/archi2likec4/archi2likec4
