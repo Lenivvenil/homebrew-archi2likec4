@@ -14,6 +14,25 @@ class Archi2likec4 < Formula
   end
 
   test do
-    system bin/"archi2likec4", "--version"
+    assert_match version.to_s, shell_output("#{bin}/archi2likec4 --version")
+
+    # Two systems and a relation, as the coArchi plugin of Archi saves them.
+    xmlns = 'xmlns:archimate="http://www.archimatetool.com/archimate"'
+    { "Shop" => "id-1", "Payments" => "id-2" }.each do |name, id|
+      (testpath/"model/application/ApplicationComponent_#{id}.xml").write <<~XML
+        <archimate:ApplicationComponent #{xmlns} name="#{name}" id="#{id}"/>
+      XML
+    end
+    (testpath/"model/relations/FlowRelationship_id-3.xml").write <<~XML
+      <archimate:FlowRelationship #{xmlns} name="charges" id="id-3">
+        <source xsi:type="archimate:ApplicationComponent" href="ApplicationComponent_id-1.xml#id-1"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <target xsi:type="archimate:ApplicationComponent" href="ApplicationComponent_id-2.xml#id-2"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+      </archimate:FlowRelationship>
+    XML
+    system bin/"archi2likec4", "model", "output"
+    generated = testpath.glob("output/**/*.c4").map(&:read).join
+    assert_match(/shop -> \S*payments 'charges'/, generated)
   end
 end
